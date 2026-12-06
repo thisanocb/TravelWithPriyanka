@@ -1,0 +1,46 @@
+@import url("styles.css");
+
+/* =========================================
+   POPULAR TOUR DESTINATIONS SRI LANKA SECTION
+   ========================================= */
+.destinations-section { padding: 80px 0; background-color: var(--light-bg); text-align: center; scroll-margin-top: 80px; }
+.destinations-section .section-header h2 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 15px; font-weight: 700; }
+.destinations-section .section-header p { color: var(--text-light); margin-bottom: 40px; font-size: 1.1rem; }
+.destinations-accordion { max-width: 1200px; margin: 0 auto; text-align: left; }
+.destination-category { background-color: var(--white); border-radius: 14px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); border: 1px solid rgba(16, 185, 129, 0.14); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.destination-category:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); border-color: rgba(16, 185, 129, 0.38); }
+.destination-category summary { padding: 20px 28px; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; letter-spacing: 0.2px; color: #ffffff; background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); border-left: 5px solid var(--primary); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: padding-left 0.3s ease, border-left-color 0.3s ease, box-shadow 0.3s ease; }
+.destination-category summary:hover { padding-left: 34px; border-left-color: #34d399; background: radial-gradient(340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(52, 211, 153, 0.34), rgba(6, 182, 212, 0.12) 45%, transparent 72%), linear-gradient(135deg, #0f172a 0%, #115e59 100%); }
+.destination-category[open] summary { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); border-left-color: #d4af37; box-shadow: 0 4px 16px rgba(5, 150, 105, 0.25); }
+.destination-category[open] summary:hover { border-left-color: #fde047; background: radial-gradient(340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.26), rgba(212, 175, 55, 0.14) 45%, transparent 72%), linear-gradient(135deg, #059669 0%, #0f766e 100%); }
+.destination-category summary::-webkit-details-marker { display: none; }
+.destination-category summary::after { content: '\002B'; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 500; line-height: 1; flex-shrink: 0; transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+.destination-category summary:hover::after { background: rgba(16, 185, 129, 0.35); border-color: rgba(255, 255, 255, 0.55); transform: scale(1.08); }
+.destination-category[open] summary::after { content: '\2212'; background: rgba(255, 255, 255, 0.22); border-color: rgba(255, 255, 255, 0.45); transform: rotate(180deg); }
+.destination-category[open] summary:hover::after { transform: rotate(180deg) scale(1.08); }
+.category-content { padding: 30px 25px; border-top: 1px solid #e2e8f0; background-color: #ffffff; }
+.destinations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 25px; }
+.destination-card { background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.35s ease, box-shadow 0.35s ease; border: 1px solid #f0f0f0; isolation: isolate; }
+.destination-card:hover,
+.destination-card.photo-zoom { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14); }
+.card-image { width: 100%; aspect-ratio: 5 / 4; height: auto; overflow: hidden; border-radius: 10px 10px 0 0; position: relative; z-index: 1; transform: translateZ(0); cursor: pointer; }
+.card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94); will-change: transform; }
+.destination-card:hover .card-image img,
+.destination-card:active .card-image img,
+.destination-card.photo-zoom .card-image img { transform: scale(1.08); }
+.card-content { padding: 20px; }
+.card-content h3 { font-size: 1.2rem; color: #222; margin-bottom: 10px; }
+.card-content p { font-size: 0.95rem; color: #666; line-height: 1.6; }
+
+@media (max-width: 600px) {
+    .container { padding: 0 1rem; }
+    .destinations-section { padding: 56px 0; }
+    .destinations-section .section-header h2 { font-size: 1.85rem; }
+    .destinations-section .section-header p { font-size: 1rem; margin-bottom: 28px; }
+    .destination-category summary { padding: 16px 18px; font-size: 1.05rem; gap: 12px; }
+    .destination-category summary:hover { padding-left: 20px; }
+    .destination-category summary::after { width: 30px; height: 30px; font-size: 1.2rem; }
+    .category-content { padding: 18px 14px; }
+    .destinations-grid { grid-template-columns: 1fr; gap: 18px; }
+    .card-content { padding: 16px; }
+}
